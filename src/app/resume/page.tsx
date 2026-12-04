@@ -1,17 +1,57 @@
-import { ArrowDownToLine, ArrowUpRight, FileText } from "lucide-react";
+import type { Metadata } from "next";
+import { ArrowDownToLine, ExternalLink, FileText } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
+import Tag from "@/components/Tag";
+import { resumes } from "@/data/about";
+import { profile } from "@/data/profile";
 
-const resumes = [
-  { title: "AI Engineer", focus: "Applied AI, multimodal retrieval, and product engineering", file: "/resume-ai-engineer.pdf", number: "01", tint: "resume-card-lime", tags: ["PyTorch", "Vision RAG", "AI products"] },
-  { title: "AI Inference Engineer", focus: "Model serving, quantization, and GPU performance", file: "/resume-ai-inference.pdf", number: "02", tint: "resume-card-blue", tags: ["TensorRT", "Triton", "C++ / CUDA"] },
-  { title: "Software Engineer", focus: "Full-stack systems, backend engineering, and data", file: "/resume-software-engineer.pdf", number: "03", tint: "resume-card-orange", tags: ["TypeScript", "Python", "Systems"] },
-];
+export const metadata: Metadata = {
+  title: "Resume",
+  description: "Download role-specific resumes for AI engineering, AI inference engineering, and software engineering roles.",
+};
 
-export default function Resume() {
-  return <div className="site-shell inner-page">
-    <header className="page-intro resume-intro"><p className="section-kicker">Experience, skills & education</p><h1>Pick the resume for <span>the conversation.</span></h1><p>Three concise versions, each shaped around a different kind of engineering role.</p></header>
-    <section className="resume-grid" aria-label="Download a resume">
-      {resumes.map((resume) => <article className={`resume-card ${resume.tint}`} key={resume.file}><div className="resume-card-top"><span className="resume-number">{resume.number}</span><FileText size={21} /></div><div><p className="resume-type">PDF · Updated 2026</p><h2>{resume.title}</h2><p className="resume-focus">{resume.focus}</p></div><div className="resume-tags">{resume.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="resume-actions"><a href={resume.file} download className="button button-dark"><ArrowDownToLine size={16} /> Download PDF</a><a href={resume.file} target="_blank" rel="noreferrer" className="resume-preview" aria-label={`Preview ${resume.title} resume`}><ArrowUpRight size={18} /></a></div></article>)}
-    </section>
-    <div className="resume-footnote"><span>Prefer a direct link?</span><a href="mailto:palurisaisasidhar@gmail.com">palurisaisasidhar@gmail.com <ArrowUpRight size={14} /></a><span className="resume-footnote-note">Each PDF opens in a new tab or downloads to your device.</span></div>
-  </div>;
+export default function ResumePage() {
+  return (
+    <div className="container-page pb-8 pt-14 sm:pt-20">
+      <SectionHeading
+        as="h1"
+        eyebrow="Resume"
+        title="Choose the resume that fits the role"
+        description="Three versions of the same background, each emphasising different projects and skills. Available as PDF."
+      />
+
+      <ul className="grid gap-5 md:grid-cols-3">
+        {resumes.map((resume) => (
+          <li key={resume.file} className="card flex flex-col p-6">
+            <FileText className="h-6 w-6 text-accent" />
+            <h2 className="mt-4 text-xl font-semibold">{resume.title}</h2>
+            <p className="mt-2 text-muted">{resume.focus}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {resume.tags.map((tag) => (
+                <li key={tag}>
+                  <Tag>{tag}</Tag>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-wrap gap-3 pt-6">
+              <a href={resume.file} download className="btn btn-primary">
+                <ArrowDownToLine className="h-4 w-4" /> Download
+              </a>
+              <a href={resume.file} target="_blank" rel="noreferrer noopener" className="btn btn-ghost">
+                <ExternalLink className="h-4 w-4" /> View
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-10 text-muted">
+        Need a different format? Email{" "}
+        <a href={`mailto:${profile.email}`} className="font-medium text-accent underline-offset-4 hover:underline">
+          {profile.email}
+        </a>
+        .
+      </p>
+    </div>
+  );
 }
