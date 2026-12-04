@@ -1,54 +1,54 @@
-# My Personal Portfolio
+# Sai Sasidhar Paluri: Portfolio
 
-A modern, responsive portfolio website built with **Next.js**, **Tailwind CSS**, and **TypeScript**.
+Personal portfolio built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4** and **TypeScript**. Everything is statically generated.
 
-## Features
+## Pages
 
-- **🎨 Modern Design**: Responsive dark-only interface with a consistent palette.
-- **📱 Responsive**: Fully optimized for mobile, tablet, and desktop devices.
-- **⚡ Fast Performance**: Static site generation for lightning-fast load times.
-- **📝 Sections**:
-  - **Home**: Hero section with quick links and tech stack overview.
-  - **About**: Detailed bio and skills showcase.
-  - **Projects**: Gallery of featured work with GitHub/Live links.
-  - **Resume**: Dedicated page to view and download your resume.
-  - **Contact**: Functional contact form layout.
+| Route | What it shows |
+|---|---|
+| `/` | Hero with key numbers, experience, featured projects, skills, achievements, contact |
+| `/projects` | All projects with category filter and search (featured + earlier work) |
+| `/projects/[slug]` | Case study per project: highlights, results, stack, source and demo links |
+| `/about` | Education, coursework, certifications, skills, achievements, leadership and sports |
+| `/resume` | Role-specific resume PDFs (AI Engineer, AI Inference Engineer, Software Engineer) |
+| `/contact` | Redirects to the contact section on the home page |
 
-## Tech Stack
+Also included: `sitemap.xml`, `robots.txt`, a generated Open Graph image, JSON-LD structured data, a skip link, and a custom 404 page.
 
-- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
+## Project structure
 
-## Getting Started
+```
+src/
+  app/          routes, layout, sitemap, robots, Open Graph image
+  components/   Navbar, Footer, Hero, ProjectCard, ProjectBrowser, ...
+  data/         profile.ts, about.ts, projects.ts  <- all content lives here
+  lib/site.ts   site URL helper
+public/         profile photo and resume PDFs
+```
 
-1.  **Clone the repository:**
+## Updating content
 
-    ```bash
-    git clone https://github.com/yourusername/my-portfolio.git
-    cd my_portfolio
-    ```
+All text, numbers and links are in `src/data/`. You should not need to edit page components for routine updates.
 
-2.  **Install dependencies:**
+- **Profile, links, hero numbers:** `src/data/profile.ts`
+- **Experience, education, skills, achievements, resumes:** `src/data/about.ts`
+- **Projects:** `src/data/projects.ts` (set `featured: true` to show a project on the home page)
+- **Photo:** replace `public/my_photo_2.jpeg`
+- **Resumes:** replace the PDFs in `public/` and keep the file names listed in `src/data/about.ts`
 
-    ```bash
-    npm install
-    ```
+## Development
 
-3.  **Run the development server:**
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
+npm run start
+```
 
-    ```bash
-    npm run dev
-    ```
+## Deployment
 
-4.  **Open in browser:**
-    Visit [http://localhost:3000](http://localhost:3000).
-
-## Customization
-
-- **Profile Image**: Replace `public/my_photo_2.jpeg` with your own photo.
-- **Resume**: Replace `public/resume.pdf` with your updated resume.
-- **Content**: Update text in `src/app/` pages to tell your story.
+Deploys to Vercel with no configuration. To set the canonical URL used by the sitemap and social previews on another host, set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`).
 
 ## License
 
