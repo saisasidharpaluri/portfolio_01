@@ -1,7 +1,7 @@
 export const experience = [
   {
     company: "Tecdatum Infoservices Pvt. Ltd.",
-    role: "AI / Machine Learning Software Engineering Intern",
+    role: "AI Intern",
     location: "Hyderabad, Telangana",
     period: "May 2026 – July 2026",
     metrics: [
